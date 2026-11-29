@@ -23,7 +23,10 @@ export function pitchMessage(lead: PitchLead): string {
   const name = (lead.name ?? "").trim() || "there";
   const { word, icon } = venueFor(lead);
   const Word = word[0].toUpperCase() + word.slice(1);
-  return `Hi ${name}! 👋
+  // A venue's name ("The Fusion Kitchen") is not a person: greet the team. A person's name stays as it is.
+  const biz = (lead.business_name ?? "").trim().toLowerCase();
+  const isVenueName = name !== "there" && (biz ? biz === name.toLowerCase() : word !== "business");
+  return `Hi ${isVenueName ? `${name} team` : name}! 👋
 
 Greetings from Get On Deal (GOD)!
 

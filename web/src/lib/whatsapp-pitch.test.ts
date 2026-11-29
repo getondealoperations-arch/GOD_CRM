@@ -5,7 +5,9 @@ import { chatLink, GOD_APP_STORE_URL, GOD_PLAY_STORE_URL, GOD_VIDEO_URL, pitchMe
 
 test("message is personalised with the customer's name", () => {
   const m = pitchMessage({ name: "Bombay Earth", category: "Restaurant" });
-  assert.ok(m.startsWith("Hi Bombay Earth! 👋\n\nGreetings from Get On Deal (GOD)!"));
+  assert.ok(m.startsWith("Hi Bombay Earth team! 👋\n\nGreetings from Get On Deal (GOD)!"));
+  assert.ok(pitchMessage({ name: "Ravi Shah", business_name: "Pangat Cafe", category: "Cafe" }).startsWith("Hi Ravi Shah! 👋"));
+  assert.ok(pitchMessage({ name: "Pangat", business_name: "Pangat", category: "Restaurant" }).startsWith("Hi Pangat team! 👋"));
   assert.ok(pitchMessage({ name: "  " }).startsWith("Hi there!"));
 });
 
