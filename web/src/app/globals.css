@@ -91,6 +91,17 @@
 .dark .text-amber-600 { color: #fbbf24; }
 .dark aside { border-right: 1px solid rgb(255 255 255 / 0.06); }          /* the sidebar is darker than the page: give it an edge */
 
+/* App feel on phones: no grey tap flash, no double-tap zoom delay, no sideways rubber-band, and
+   touch-sized controls. 16px inputs stop iOS zooming the page when a field is focused. */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-x: none; }
+a, button, summary, label, select { touch-action: manipulation; }
+@media (max-width: 767px) {
+  .input { font-size: 16px; min-height: 44px; }
+  .btn, .btn-ghost, .btn-danger { min-height: 40px; }
+  button, summary, nav a { -webkit-user-select: none; user-select: none; }
+}
+
 body {
   background: var(--color-page);
   color: var(--color-slate-900);

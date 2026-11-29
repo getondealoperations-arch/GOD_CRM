@@ -7,20 +7,20 @@ import { Empty, fmtDate, num, PriorityBadge, StageBadge } from "@/components/ui"
 function Progress({ label, value, target, note }: { label: string; value: number; target: number; note: string }) {
   const pct = target > 0 ? Math.min(100, Math.round((value / target) * 100)) : 0;
   return (
-    <div className="card">
+    <div className="card p-3 sm:p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[13px] text-slate-500">{label}</span>
-        {target > 0 && <span className="text-xs tabular-nums text-slate-500">{pct}%</span>}
+        <span className="text-xs leading-tight text-slate-500 sm:text-[13px]">{label}</span>
+        {target > 0 && <span className="hidden text-xs tabular-nums text-slate-500 sm:inline">{pct}%</span>}
       </div>
-      <div className="mt-1 font-display text-2xl font-semibold leading-none tracking-tight tabular-nums">
-        {num(value)}{target > 0 && <span className="text-base font-normal text-slate-400"> / {num(target)}</span>}
+      <div className="mt-2 font-display text-xl font-semibold sm:mt-1 sm:text-2xl leading-none tracking-tight tabular-nums">
+        {num(value)}{target > 0 && <span className="text-sm font-normal text-slate-400 sm:text-base"> / {num(target)}</span>}
       </div>
       {target > 0 && (
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={target}>
+        <div className="mt-2 h-1.5 sm:mt-3 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={target}>
           <div className={`h-full rounded-full ${pct >= 100 ? "bg-green-600" : "bg-indigo-600"}`} style={{ width: `${pct}%` }} />
         </div>
       )}
-      <div className="mt-2 text-xs text-slate-500">{target > 0 ? note : "No target set. Ask your manager."}</div>
+      <div className="mt-2 hidden text-xs text-slate-500 sm:block">{target > 0 ? note : "No target set. Ask your manager."}</div>
     </div>
   );
 }
@@ -71,7 +71,7 @@ export default async function Work() {
         </div>
       </div>
 
-      <section aria-label="Today's targets" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <section aria-label="Today's targets" className="grid grid-cols-3 gap-2 sm:gap-3">
         <Progress label="Calls today" value={Number(me.calls_today)} target={Number(me.target_calls)} note="Dial every lead in your queue." />
         <Progress label="Follow-ups done today" value={Number(me.fu_done)} target={Number(me.target_followups)} note="Mark each one done with an outcome." />
         <Progress label="Conversions this month" value={Number(me.converted_month)} target={Number(me.target_conversions)} note="Sales you booked this month." />
@@ -92,7 +92,7 @@ export default async function Work() {
                     <span className={`badge ${x.bucket === 0 ? "bg-red-100 text-red-700" : x.bucket === 1 ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"}`}>{x.reason}</span>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                    <span>{x.mobile}</span>{x.business_name && <span>{x.business_name}</span>}
+                    <span>{x.mobile}</span>{x.business_name && x.business_name !== x.name && <span>{x.business_name}</span>}
                     <StageBadge name={x.stage} color={x.color} /><PriorityBadge p={x.priority} />
                     <span>{x.next_followup_at ? fmtDate(x.next_followup_at) : `${x.total_calls} calls`}</span>
                   </div>

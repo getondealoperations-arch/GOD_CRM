@@ -43,7 +43,7 @@ export default async function EmployeeLogin({ searchParams }: PageProps<"/employ
         <form action={employeeLogin} className="w-full max-w-sm space-y-5">
           <div>
             <div className="flex items-center gap-2.5 lg:hidden">
-              <Image src="/logo.png" alt="" width={40} height={40} priority />
+              <span className="grid size-11 place-items-center rounded-xl bg-white p-1"><Image src="/logo.png" alt="" width={32} height={32} priority /></span>
               <span className="font-display text-xl font-semibold tracking-tight text-slate-900">GetOnDeal CRM</span>
             </div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 max-lg:mt-3">Employee sign in</h2>
@@ -57,7 +57,7 @@ export default async function EmployeeLogin({ searchParams }: PageProps<"/employ
           <div><label className="label" htmlFor="password">Password</label><input id="password" name="password" type="password" required className="input py-2" autoComplete="current-password" /></div>
           <button className="btn w-full py-2">Sign in</button>
           <p className="text-center text-sm text-slate-500">New here? <Link href="/employee/signup" className="link">Request access</Link></p>
-          <p className="text-center text-sm text-slate-500">On your phone? <Link href="/download" className="link">Get the app</Link></p>
+          <p className="text-center text-sm text-slate-500 [@media(display-mode:standalone)]:hidden">On your phone? <Link href="/download" className="link">Get the app</Link></p>
           <p className="text-center text-sm text-slate-500">Manager or admin? <Link href="/login" className="link">Sign in here</Link></p>
         </form>
       </section>

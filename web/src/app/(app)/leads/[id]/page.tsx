@@ -50,7 +50,7 @@ export default async function LeadDetail({ params }: PageProps<"/leads/[id]">) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="text-xs text-slate-500">{l.lead_code} · created {fmtDate(l.created_at)} via {l.source}</div>
-          <h1 className="h1">{l.name} {l.business_name && <span className="font-normal text-slate-500">· {l.business_name}</span>}</h1>
+          <h1 className="h1">{l.name} {l.business_name && l.business_name !== l.name && <span className="font-normal text-slate-500">· {l.business_name}</span>}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
             <StageBadge name={l.stage} color={l.color} /><PriorityBadge p={l.priority} />
             <span>Owner: <b>{l.owner ?? "Unassigned"}</b></span>

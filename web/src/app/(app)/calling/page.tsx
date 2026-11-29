@@ -68,7 +68,7 @@ export default async function Calling({ searchParams }: PageProps<"/calling">) {
         )}
       </div>
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      <section className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
         <Stat label="Assigned (open)" value={st.assigned} />
         <Stat label="New leads" value={st.new_leads} />
         <Stat label="Calls due" value={<span className={st.calls_due ? "text-red-600" : ""}>{st.calls_due}</span>} />

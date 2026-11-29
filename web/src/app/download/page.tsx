@@ -30,7 +30,7 @@ export default function Download() {
         <div className="w-full max-w-sm space-y-6">
           <div>
             <div className="flex items-center gap-2.5 lg:hidden">
-              <Image src="/logo.png" alt="" width={40} height={40} priority />
+              <span className="grid size-11 place-items-center rounded-xl bg-white p-1"><Image src="/logo.png" alt="" width={32} height={32} priority /></span>
               <span className="font-display text-xl font-semibold tracking-tight text-slate-900">GetOnDeal CRM</span>
             </div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 max-lg:mt-3">Get the app</h2>

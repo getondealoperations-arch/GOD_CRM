@@ -13,14 +13,14 @@ export const secondsSince = (iso: string) => Math.round((Date.now() - Date.parse
 export function Stat({ label, value, href, sub }: { label: string; value: ReactNode; href?: string; sub?: ReactNode }) {
   const body = (
     <>
-      <div className="text-[13px] text-slate-500">{label}</div>
-      <div className="mt-1 font-display text-2xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">{value}</div>
+      <div className="text-xs leading-tight text-slate-500 sm:text-[13px]">{label}</div>
+      <div className="mt-1 font-display text-xl sm:text-2xl font-semibold leading-none tracking-tight tabular-nums text-slate-900">{value}</div>
       {sub && <div className="mt-1.5 text-xs leading-snug text-slate-500">{sub}</div>}
     </>
   );
   return href
-    ? <Link href={href} className="card block p-3.5 transition-colors hover:border-indigo-400 hover:bg-indigo-50/40">{body}</Link>
-    : <div className="card p-3.5">{body}</div>;
+    ? <Link href={href} className="card block p-3 transition sm:p-3.5-colors hover:border-indigo-400 hover:bg-indigo-50/40">{body}</Link>
+    : <div className="card p-3 sm:p-3.5">{body}</div>;
 }
 
 export function StageBadge({ name, color }: { name: string; color?: string }) {

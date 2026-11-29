@@ -40,14 +40,44 @@ export default async function Followups({ searchParams }: PageProps<"/followups"
           </div>
         )}
       </div>
-      <nav className="flex gap-2">
+      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0 [&>a]:shrink-0 [&>a]:whitespace-nowrap">
         {Object.entries(TABS).map(([k, l]) => (
           <Link key={k} href={qs(k)} className={tab === k ? "btn" : "btn-ghost"}>
             {l} <span className={`badge ${k === "overdue" && counts[0][k] > 0 ? "bg-red-100 text-red-700" : "bg-surface/30"}`}>{counts[0][k] ?? 0}</span>
           </Link>
         ))}
       </nav>
-      <div className="card overflow-x-auto p-0">
+      <ul className="space-y-2 md:hidden">
+        {rows.map((f) => (
+          <li key={f.id} className="card space-y-2 p-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <Link className="link font-medium" href={`/leads/${f.lead_id}`}>{f.lead}</Link>
+                <div className="text-xs text-slate-500"><a className="link" href={`tel:${f.mobile}`}>{f.mobile}</a> · {f.lead_code}</div>
+              </div>
+              <div className={`shrink-0 text-right text-xs ${tab === "overdue" ? "text-red-600" : "text-slate-500"}`}>{fmtDate(f.due_at)}{f.escalated ? <div className="text-amber-700">escalated</div> : null}</div>
+            </div>
+            {f.note && <p className="text-sm text-slate-600">{f.note}</p>}
+            {(f.user && (can(u, "lead.view_all") || can(u, "lead.view_team"))) && <div className="text-xs text-slate-500">With {f.user}</div>}
+            {tab === "done" ? <p className="text-xs text-slate-600">{f.status}: {f.outcome} <span className="text-slate-400">({fmtDate(f.completed_at)})</span></p> : (
+              <form action={completeFollowup} className="flex gap-2">
+                <input type="hidden" name="id" value={f.id} />
+                <input name="outcome" placeholder="Outcome" className="input min-w-0 flex-1" aria-label="Outcome" />
+                <button className="btn">Done</button>
+              </form>
+            )}
+            {users.length > 0 && tab !== "done" && (
+              <form action={reassignFollowup} className="flex gap-2">
+                <input type="hidden" name="id" value={f.id} />
+                <select name="assigned_to" defaultValue={f.assigned_to ?? ""} className="input min-w-0 flex-1" aria-label="Reassign to">{users.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+                <button className="btn-ghost">Move</button>
+              </form>
+            )}
+          </li>
+        ))}
+        {!rows.length && <li className="card p-0"><Empty>Nothing here.</Empty></li>}
+      </ul>
+      <div className="card hidden overflow-x-auto p-0 md:block">
         <table className="tbl">
           <thead><tr><th>Due</th><th>Lead</th><th>Responsible</th><th>Note</th><th>{tab === "done" ? "Outcome" : "Complete"}</th>{users.length > 0 && tab !== "done" && <th>Reassign</th>}</tr></thead>
           <tbody>

@@ -8,7 +8,7 @@ const svg = (d: ReactNode) => (
 );
 
 // One icon per route; unknown routes fall back to a dot so a new nav item never breaks.
-const ICONS: Record<string, ReactNode> = {
+export const ICONS: Record<string, ReactNode> = {
   "/": svg(<><rect x="3" y="3" width="6" height="7" rx="1.2" /><rect x="11" y="3" width="6" height="4" rx="1.2" /><rect x="3" y="12" width="6" height="5" rx="1.2" /><rect x="11" y="9" width="6" height="8" rx="1.2" /></>),
   "/work": svg(<><rect x="3.5" y="3" width="13" height="14" rx="1.6" /><path d="m7 8 1.4 1.4L11 6.8M7 13h6" /></>),
   "/leads/distribute": svg(<><circle cx="4.5" cy="10" r="1.6" /><circle cx="15.5" cy="5" r="1.6" /><circle cx="15.5" cy="15" r="1.6" /><path d="M6 10h3c2 0 2-5 4.5-5M9 10c2 0 2 5 4.5 5" /></>),
