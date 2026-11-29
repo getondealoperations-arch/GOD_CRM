@@ -39,7 +39,7 @@ export default function Download() {
 
           <div className="space-y-2">
             <a href="/downloads/getondeal-crm.apk" download="getondeal-crm.apk" className="btn w-full py-3 text-base">Download for Android</a>
-            <p className="text-center text-xs text-slate-500">Version 1.0, 1.4 MB, Android 7 or newer</p>
+            <p className="text-center text-xs text-slate-500">Version 2.0, 0.6 MB, Android 7 or newer</p>
           </div>
 
           <ol className="space-y-3 text-sm text-slate-700">
